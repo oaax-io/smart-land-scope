@@ -70,6 +70,7 @@ export type Database = {
           zone: string | null
           zone_override: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           ai_answer?: Json | null
@@ -214,6 +215,7 @@ export type Database = {
           storage_path: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           created_at?: string
@@ -278,6 +280,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: string | null
           amount_chf?: number | null
@@ -358,6 +361,7 @@ export type Database = {
           organization_id: string
           volume_m3: number | null
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           created_at?: string
@@ -367,7 +371,7 @@ export type Database = {
           gross_area_m2?: number | null
           id?: string
           organization_id: string
-          volume_m3?: number | null
+          volume_m3?: never
         }
         Update: {
           analysis_id?: string
@@ -378,7 +382,7 @@ export type Database = {
           gross_area_m2?: number | null
           id?: string
           organization_id?: string
-          volume_m3?: number | null
+          volume_m3?: never
         }
         Relationships: [
           {
@@ -406,19 +410,20 @@ export type Database = {
           extracted_data: Json | null
           id: string
           model: string | null
-          opportunities: Json
+          opportunities: NonNullable<Json>
           organization_id: string
           parcel_snapshot: Json | null
           potential_category: string | null
           potential_score: number | null
           recommendation: string | null
           regulation_comparison: Json | null
-          risks: Json
+          risks: NonNullable<Json>
           summary: string | null
           unit_calculation: Json | null
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           ai_answer?: Json | null
           analysis_id: string
@@ -427,14 +432,14 @@ export type Database = {
           extracted_data?: Json | null
           id?: string
           model?: string | null
-          opportunities?: Json
+          opportunities?: NonNullable<Json>
           organization_id: string
           parcel_snapshot?: Json | null
           potential_category?: string | null
           potential_score?: number | null
           recommendation?: string | null
           regulation_comparison?: Json | null
-          risks?: Json
+          risks?: NonNullable<Json>
           summary?: string | null
           unit_calculation?: Json | null
           updated_at?: string
@@ -448,14 +453,14 @@ export type Database = {
           extracted_data?: Json | null
           id?: string
           model?: string | null
-          opportunities?: Json
+          opportunities?: NonNullable<Json>
           organization_id?: string
           parcel_snapshot?: Json | null
           potential_category?: string | null
           potential_score?: number | null
           recommendation?: string | null
           regulation_comparison?: Json | null
-          risks?: Json
+          risks?: NonNullable<Json>
           summary?: string | null
           unit_calculation?: Json | null
           updated_at?: string
@@ -506,6 +511,7 @@ export type Database = {
           utilization_ratio: number | null
           zone: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_answer?: Json | null
           ai_summary?: string | null
@@ -592,6 +598,7 @@ export type Database = {
           unit_label: string
           unit_type: string
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           area_m2: number
@@ -664,6 +671,7 @@ export type Database = {
           updated_at: string
           vermarktung_pct: number
         }
+        ComputedFields: never
         Insert: {
           abbruch_m3?: number
           abbruch_pro_m3?: number
@@ -755,32 +763,33 @@ export type Database = {
           created_by: string | null
           current_label: string | null
           done: number
-          errors: Json
+          errors: NonNullable<Json>
           failed: number
           finished_at: string | null
           id: string
           job_type: string
           last_error: string | null
           ok: number
-          scope: Json
+          scope: NonNullable<Json>
           started_at: string | null
           status: string
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
           current_label?: string | null
           done?: number
-          errors?: Json
+          errors?: NonNullable<Json>
           failed?: number
           finished_at?: string | null
           id?: string
           job_type: string
           last_error?: string | null
           ok?: number
-          scope?: Json
+          scope?: NonNullable<Json>
           started_at?: string | null
           status?: string
           total?: number
@@ -791,14 +800,14 @@ export type Database = {
           created_by?: string | null
           current_label?: string | null
           done?: number
-          errors?: Json
+          errors?: NonNullable<Json>
           failed?: number
           finished_at?: string | null
           id?: string
           job_type?: string
           last_error?: string | null
           ok?: number
-          scope?: Json
+          scope?: NonNullable<Json>
           started_at?: string | null
           status?: string
           total?: number
@@ -815,6 +824,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           code: string
@@ -849,6 +859,7 @@ export type Database = {
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["feedback_category"]
           created_at?: string
@@ -898,6 +909,7 @@ export type Database = {
           is_admin: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -939,6 +951,7 @@ export type Database = {
           verified_at: string | null
           verified_by: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -1000,6 +1013,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           bfs_nr: number
           content_length?: number | null
@@ -1050,6 +1064,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bfs_number?: number | null
@@ -1098,6 +1113,7 @@ export type Database = {
           vat_number: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address_line1?: string | null
           address_line2?: string | null
@@ -1149,6 +1165,7 @@ export type Database = {
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -1190,6 +1207,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1238,6 +1256,7 @@ export type Database = {
           valid_from: string | null
           version: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1285,7 +1304,7 @@ export type Database = {
       regulation_extractions: {
         Row: {
           building_coverage_ratio: number | null
-          commercial_zones: Json
+          commercial_zones: NonNullable<Json>
           created_at: string
           design_plan_required: boolean | null
           document_id: string
@@ -1294,22 +1313,23 @@ export type Database = {
           id: string
           max_floors: number | null
           max_height_m: number | null
-          mixed_zones: Json
+          mixed_zones: NonNullable<Json>
           noise_provisions: string | null
           processed_at: string | null
           raw_extraction: Json | null
-          residential_zones: Json
+          residential_zones: NonNullable<Json>
           setbacks: Json | null
           special_provisions: string | null
           status: Database["public"]["Enums"]["extraction_status"]
           updated_at: string
           utilization_ratio: number | null
           water_protection: string | null
-          zones: Json
+          zones: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           building_coverage_ratio?: number | null
-          commercial_zones?: Json
+          commercial_zones?: NonNullable<Json>
           created_at?: string
           design_plan_required?: boolean | null
           document_id: string
@@ -1318,22 +1338,22 @@ export type Database = {
           id?: string
           max_floors?: number | null
           max_height_m?: number | null
-          mixed_zones?: Json
+          mixed_zones?: NonNullable<Json>
           noise_provisions?: string | null
           processed_at?: string | null
           raw_extraction?: Json | null
-          residential_zones?: Json
+          residential_zones?: NonNullable<Json>
           setbacks?: Json | null
           special_provisions?: string | null
           status?: Database["public"]["Enums"]["extraction_status"]
           updated_at?: string
           utilization_ratio?: number | null
           water_protection?: string | null
-          zones?: Json
+          zones?: NonNullable<Json>
         }
         Update: {
           building_coverage_ratio?: number | null
-          commercial_zones?: Json
+          commercial_zones?: NonNullable<Json>
           created_at?: string
           design_plan_required?: boolean | null
           document_id?: string
@@ -1342,18 +1362,18 @@ export type Database = {
           id?: string
           max_floors?: number | null
           max_height_m?: number | null
-          mixed_zones?: Json
+          mixed_zones?: NonNullable<Json>
           noise_provisions?: string | null
           processed_at?: string | null
           raw_extraction?: Json | null
-          residential_zones?: Json
+          residential_zones?: NonNullable<Json>
           setbacks?: Json | null
           special_provisions?: string | null
           status?: Database["public"]["Enums"]["extraction_status"]
           updated_at?: string
           utilization_ratio?: number | null
           water_protection?: string | null
-          zones?: Json
+          zones?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1381,6 +1401,7 @@ export type Database = {
           verified_by: string | null
           zone: string | null
         }
+        ComputedFields: never
         Insert: {
           article_reference?: string | null
           created_at?: string
@@ -1436,11 +1457,12 @@ export type Database = {
           document_valid_from: string | null
           document_version: string | null
           id: string
-          knowledge_entries: Json
+          knowledge_entries: NonNullable<Json>
           municipality_id: string
           reason: string
-          regulation_rules: Json
+          regulation_rules: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string
           document_id?: string | null
@@ -1448,10 +1470,10 @@ export type Database = {
           document_valid_from?: string | null
           document_version?: string | null
           id?: string
-          knowledge_entries?: Json
+          knowledge_entries?: NonNullable<Json>
           municipality_id: string
           reason?: string
-          regulation_rules?: Json
+          regulation_rules?: NonNullable<Json>
         }
         Update: {
           archived_at?: string
@@ -1460,10 +1482,10 @@ export type Database = {
           document_valid_from?: string | null
           document_version?: string | null
           id?: string
-          knowledge_entries?: Json
+          knowledge_entries?: NonNullable<Json>
           municipality_id?: string
           reason?: string
-          regulation_rules?: Json
+          regulation_rules?: NonNullable<Json>
         }
         Relationships: [
           {
@@ -1483,6 +1505,7 @@ export type Database = {
           id: string
           report_url: string
         }
+        ComputedFields: never
         Insert: {
           analysis_id: string
           created_at?: string
@@ -1519,6 +1542,7 @@ export type Database = {
           stripe_subscription_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_period_end?: string | null
@@ -1559,6 +1583,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1604,6 +1629,7 @@ export type Database = {
           verified: boolean
           zone_code: string
         }
+        ComputedFields: never
         Insert: {
           attic_counted?: boolean | null
           basement_counted?: boolean | null
@@ -1677,7 +1703,7 @@ export type Database = {
         Args: { p_doc_id: string; p_reason: string }
         Returns: undefined
       }
-      tick_lu_fill_job: { Args: never; Returns: undefined }
+      tick_lu_fill_job: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       analysis_document_kind:
