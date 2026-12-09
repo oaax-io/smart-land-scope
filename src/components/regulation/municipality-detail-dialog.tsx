@@ -2,7 +2,8 @@ import { useCallback, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
-import { extractRegulationDocument } from "@/lib/regulation-extract.functions";
+import { extractRegulationDocument, extractRuleValuesFn } from "@/lib/regulation-extract.functions";
+import { Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -80,6 +81,19 @@ type Props = {
 export function MunicipalityDetailDialog({ municipalityId, onClose }: Props) {
   const qc = useQueryClient();
   const extractFn = useServerFn(extractRegulationDocument);
+  const ruleValuesFn = useServerFn(extractRuleValuesFn);
+  const handleRuleValues = async (d: DocRow) => {
+    const tid = toast.loading("Fundstellen werden extrahiert…");
+    try {
+      const r = await ruleValuesFn({ data: { documentId: d.id } });
+      toast.success(`Fundstellen: ${r.zones} Zonen`, {
+        id: tid,
+        description: `${r.gelesen} gelesen · ${r.unsicher} unsicher · ${r.nicht_gelesen} nicht gelesen · ${r.nicht_anwendbar} nicht anwendbar`,
+      });
+    } catch (e) {
+      toast.error((e as Error).message, { id: tid });
+    }
+  };
   const { user } = useAuth();
   const [showUpload, setShowUpload] = useState(false);
 
@@ -361,6 +375,9 @@ export function MunicipalityDetailDialog({ municipalityId, onClose }: Props) {
                       <TableCell className="text-right">
                         <Button size="sm" variant="ghost" title="Erneut analysieren" onClick={() => handleReExtract(d)}>
                           <RefreshCw className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="ghost" title="Fundstellen extrahieren" onClick={() => handleRuleValues(d)}>
+                          <Quote className="h-4 w-4" />
                         </Button>
                         <Button size="sm" variant="ghost" title="Herunterladen" onClick={() => handleDownload(d.file_path, d.file_name)}>
                           <Download className="h-4 w-4" />

@@ -298,6 +298,19 @@ Nicht im Dokument vorhandene Werte: setze null. KEINE Werte erfinden.`;
       extraction: object,
     });
 
+    // B1a: per-value citations – must never fail the main extraction
+    try {
+      const { extractRuleValues } = await import("./regulation-values.server");
+      await extractRuleValues(doc.id);
+    } catch (fe) {
+      const msg = fe instanceof Error ? fe.message : String(fe);
+      console.warn("[extract] Fundstellen fehlgeschlagen:", msg);
+      await supabaseAdmin
+        .from("regulation_extractions")
+        .update({ error_message: `Fundstellen: ${msg}` })
+        .eq("id", extr.id);
+    }
+
     return { skipped: false, rebuilt: false, extractionId: extr.id };
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);

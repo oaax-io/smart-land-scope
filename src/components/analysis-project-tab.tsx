@@ -233,7 +233,7 @@ export function FloorCalculatorCard({
     );
     if (debouncers.current[id]) clearTimeout(debouncers.current[id]);
     debouncers.current[id] = setTimeout(async () => {
-      const { error } = await supabase.from("analysis_floors").update(patch).eq("id", id);
+      const { error } = await supabase.from("analysis_floors").update((({ volume_m3: _v, ...rest }) => rest)(patch)).eq("id", id);
       if (error) {
         toast.error("Geschoss konnte nicht gespeichert werden", { description: error.message });
       }

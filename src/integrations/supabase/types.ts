@@ -1680,6 +1680,91 @@ export type Database = {
           },
         ]
       }
+      zone_rule_values: {
+        Row: {
+          article: string | null
+          confidence: number | null
+          document_id: string
+          extracted_at: string | null
+          id: string
+          model: string | null
+          municipality_id: string | null
+          page: number | null
+          paragraph: string | null
+          param: string
+          quote: string | null
+          status: string
+          unit: string | null
+          value_num: number | null
+          value_text: string | null
+          verified: boolean | null
+          verified_at: string | null
+          verified_by: string | null
+          zone_code: string
+          zone_name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          article?: string | null
+          confidence?: number | null
+          document_id: string
+          extracted_at?: string | null
+          id?: string
+          model?: string | null
+          municipality_id?: string | null
+          page?: number | null
+          paragraph?: string | null
+          param: string
+          quote?: string | null
+          status: string
+          unit?: string | null
+          value_num?: number | null
+          value_text?: string | null
+          verified?: boolean | null
+          verified_at?: string | null
+          verified_by?: string | null
+          zone_code: string
+          zone_name?: string | null
+        }
+        Update: {
+          article?: string | null
+          confidence?: number | null
+          document_id?: string
+          extracted_at?: string | null
+          id?: string
+          model?: string | null
+          municipality_id?: string | null
+          page?: number | null
+          paragraph?: string | null
+          param?: string
+          quote?: string | null
+          status?: string
+          unit?: string | null
+          value_num?: number | null
+          value_text?: string | null
+          verified?: boolean | null
+          verified_at?: string | null
+          verified_by?: string | null
+          zone_code?: string
+          zone_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "zone_rule_values_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "regulation_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "zone_rule_values_municipality_id_fkey"
+            columns: ["municipality_id"]
+            isOneToOne: false
+            referencedRelation: "municipalities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
