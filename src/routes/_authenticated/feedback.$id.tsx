@@ -32,7 +32,7 @@ export const Route = createFileRoute("/_authenticated/feedback/$id")({
   head: () => ({ meta: [{ title: "Feedback — SmarTerra" }] }),
   component: FeedbackDetailPage,
   errorComponent: ({ error }) => (
-    <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-destructive">Fehler: {error.message}</p></div>
+    <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-destructive">Fehler: {error instanceof Error ? error.message : String(error)}</p></div>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-muted-foreground">Feedback nicht gefunden.</p></div>

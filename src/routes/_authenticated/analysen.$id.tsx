@@ -50,7 +50,7 @@ export const Route = createFileRoute("/_authenticated/analysen/$id")({
   head: ({ params }) => ({ meta: [{ title: `Analyse ${params.id.slice(0, 8)} — SmarTerra` }] }),
   component: AnalysisDetailPage,
   errorComponent: ({ error }) => (
-    <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-destructive">Fehler: {error.message}</p></div>
+    <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-destructive">Fehler: {error instanceof Error ? error.message : String(error)}</p></div>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-2xl p-6"><p className="text-sm text-muted-foreground">Analyse nicht gefunden.</p></div>

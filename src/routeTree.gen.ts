@@ -9,45 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as PlatformRouteImport } from './routes/platform'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PlatformIndexRouteImport } from './routes/platform.index'
-import { Route as PlatformReglementeRouteImport } from './routes/platform.reglemente'
-import { Route as PlatformRegionenRouteImport } from './routes/platform.regionen'
-import { Route as PlatformOrganisationenRouteImport } from './routes/platform.organisationen'
-import { Route as PlatformBenutzerRouteImport } from './routes/platform.benutzer'
-import { Route as AuthenticatedWissenRouteImport } from './routes/_authenticated/wissen'
-import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
-import { Route as AuthenticatedProjekteRouteImport } from './routes/_authenticated/projekte'
-import { Route as AuthenticatedEinstellungenRouteImport } from './routes/_authenticated/einstellungen'
-import { Route as AuthenticatedDokumentationRouteImport } from './routes/_authenticated/dokumentation'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as PlatformRouteImport } from './routes/platform'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedFeedbackIndexRouteImport } from './routes/_authenticated/feedback.index'
+import { Route as AuthenticatedDokumentationRouteImport } from './routes/_authenticated/dokumentation'
+import { Route as AuthenticatedEinstellungenRouteImport } from './routes/_authenticated/einstellungen'
+import { Route as AuthenticatedProjekteRouteImport } from './routes/_authenticated/projekte'
+import { Route as AuthenticatedTeamRouteImport } from './routes/_authenticated/team'
+import { Route as AuthenticatedWissenRouteImport } from './routes/_authenticated/wissen'
+import { Route as PlatformIndexRouteImport } from './routes/platform.index'
+import { Route as PlatformBenutzerRouteImport } from './routes/platform.benutzer'
+import { Route as PlatformOrganisationenRouteImport } from './routes/platform.organisationen'
+import { Route as PlatformRegionenRouteImport } from './routes/platform.regionen'
+import { Route as PlatformReglementeRouteImport } from './routes/platform.reglemente'
 import { Route as AuthenticatedAnalysenIndexRouteImport } from './routes/_authenticated/analysen.index'
-import { Route as AuthenticatedFeedbackIdRouteImport } from './routes/_authenticated/feedback.$id'
-import { Route as AuthenticatedAnalysenKarteRouteImport } from './routes/_authenticated/analysen.karte'
 import { Route as AuthenticatedAnalysenIdRouteImport } from './routes/_authenticated/analysen.$id'
-import { Route as ApiPublicHooksLuFillTickRouteImport } from './routes/api/public/hooks/lu-fill-tick'
-import { Route as ApiPublicHooksBzrCheckRouteImport } from './routes/api/public/hooks/bzr-check'
+import { Route as AuthenticatedAnalysenKarteRouteImport } from './routes/_authenticated/analysen.karte'
+import { Route as AuthenticatedFeedbackIndexRouteImport } from './routes/_authenticated/feedback.index'
+import { Route as AuthenticatedFeedbackIdRouteImport } from './routes/_authenticated/feedback.$id'
 import { Route as AuthenticatedAnalysenIdBerichtRouteImport } from './routes/_authenticated/analysen.$id.bericht'
+import { Route as ApiPublicHooksBzrCheckRouteImport } from './routes/api/public/hooks/bzr-check'
+import { Route as ApiPublicHooksLuFillTickRouteImport } from './routes/api/public/hooks/lu-fill-tick'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlatformRoute = PlatformRouteImport.update({
-  id: '/platform',
-  path: '/platform',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -55,43 +49,41 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const PlatformRoute = PlatformRouteImport.update({
+  id: '/platform',
+  path: '/platform',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PlatformIndexRoute = PlatformIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PlatformRoute,
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const PlatformReglementeRoute = PlatformReglementeRouteImport.update({
-  id: '/reglemente',
-  path: '/reglemente',
-  getParentRoute: () => PlatformRoute,
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const PlatformRegionenRoute = PlatformRegionenRouteImport.update({
-  id: '/regionen',
-  path: '/regionen',
-  getParentRoute: () => PlatformRoute,
-} as any)
-const PlatformOrganisationenRoute = PlatformOrganisationenRouteImport.update({
-  id: '/organisationen',
-  path: '/organisationen',
-  getParentRoute: () => PlatformRoute,
-} as any)
-const PlatformBenutzerRoute = PlatformBenutzerRouteImport.update({
-  id: '/benutzer',
-  path: '/benutzer',
-  getParentRoute: () => PlatformRoute,
-} as any)
-const AuthenticatedWissenRoute = AuthenticatedWissenRouteImport.update({
-  id: '/wissen',
-  path: '/wissen',
+const AuthenticatedDokumentationRoute =
+  AuthenticatedDokumentationRouteImport.update({
+    id: '/dokumentation',
+    path: '/dokumentation',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedEinstellungenRoute =
+  AuthenticatedEinstellungenRouteImport.update({
+    id: '/einstellungen',
+    path: '/einstellungen',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedProjekteRoute = AuthenticatedProjekteRouteImport.update({
+  id: '/projekte',
+  path: '/projekte',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
@@ -99,43 +91,45 @@ const AuthenticatedTeamRoute = AuthenticatedTeamRouteImport.update({
   path: '/team',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedProjekteRoute = AuthenticatedProjekteRouteImport.update({
-  id: '/projekte',
-  path: '/projekte',
+const AuthenticatedWissenRoute = AuthenticatedWissenRouteImport.update({
+  id: '/wissen',
+  path: '/wissen',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedEinstellungenRoute =
-  AuthenticatedEinstellungenRouteImport.update({
-    id: '/einstellungen',
-    path: '/einstellungen',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDokumentationRoute =
-  AuthenticatedDokumentationRouteImport.update({
-    id: '/dokumentation',
-    path: '/dokumentation',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => AuthenticatedRouteRoute,
+const PlatformIndexRoute = PlatformIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PlatformRoute,
 } as any)
-const AuthenticatedFeedbackIndexRoute =
-  AuthenticatedFeedbackIndexRouteImport.update({
-    id: '/feedback/',
-    path: '/feedback/',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const PlatformBenutzerRoute = PlatformBenutzerRouteImport.update({
+  id: '/benutzer',
+  path: '/benutzer',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformOrganisationenRoute = PlatformOrganisationenRouteImport.update({
+  id: '/organisationen',
+  path: '/organisationen',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformRegionenRoute = PlatformRegionenRouteImport.update({
+  id: '/regionen',
+  path: '/regionen',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformReglementeRoute = PlatformReglementeRouteImport.update({
+  id: '/reglemente',
+  path: '/reglemente',
+  getParentRoute: () => PlatformRoute,
+} as any)
 const AuthenticatedAnalysenIndexRoute =
   AuthenticatedAnalysenIndexRouteImport.update({
     id: '/analysen/',
     path: '/analysen/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedFeedbackIdRoute = AuthenticatedFeedbackIdRouteImport.update({
-  id: '/feedback/$id',
-  path: '/feedback/$id',
+const AuthenticatedAnalysenIdRoute = AuthenticatedAnalysenIdRouteImport.update({
+  id: '/analysen/$id',
+  path: '/analysen/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAnalysenKarteRoute =
@@ -144,27 +138,33 @@ const AuthenticatedAnalysenKarteRoute =
     path: '/analysen/karte',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const AuthenticatedAnalysenIdRoute = AuthenticatedAnalysenIdRouteImport.update({
-  id: '/analysen/$id',
-  path: '/analysen/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const ApiPublicHooksLuFillTickRoute =
-  ApiPublicHooksLuFillTickRouteImport.update({
-    id: '/api/public/hooks/lu-fill-tick',
-    path: '/api/public/hooks/lu-fill-tick',
-    getParentRoute: () => rootRouteImport,
+const AuthenticatedFeedbackIndexRoute =
+  AuthenticatedFeedbackIndexRouteImport.update({
+    id: '/feedback/',
+    path: '/feedback/',
+    getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
-const ApiPublicHooksBzrCheckRoute = ApiPublicHooksBzrCheckRouteImport.update({
-  id: '/api/public/hooks/bzr-check',
-  path: '/api/public/hooks/bzr-check',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedFeedbackIdRoute = AuthenticatedFeedbackIdRouteImport.update({
+  id: '/feedback/$id',
+  path: '/feedback/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedAnalysenIdBerichtRoute =
   AuthenticatedAnalysenIdBerichtRouteImport.update({
     id: '/bericht',
     path: '/bericht',
     getParentRoute: () => AuthenticatedAnalysenIdRoute,
+  } as any)
+const ApiPublicHooksBzrCheckRoute = ApiPublicHooksBzrCheckRouteImport.update({
+  id: '/api/public/hooks/bzr-check',
+  path: '/api/public/hooks/bzr-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHooksLuFillTickRoute =
+  ApiPublicHooksLuFillTickRouteImport.update({
+    id: '/api/public/hooks/lu-fill-tick',
+    path: '/api/public/hooks/lu-fill-tick',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -340,32 +340,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/platform': {
-      id: '/platform'
-      path: '/platform'
-      fullPath: '/platform'
-      preLoaderRoute: typeof PlatformRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -375,74 +354,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/platform/': {
-      id: '/platform/'
-      path: '/'
-      fullPath: '/platform/'
-      preLoaderRoute: typeof PlatformIndexRouteImport
-      parentRoute: typeof PlatformRoute
+    '/platform': {
+      id: '/platform'
+      path: '/platform'
+      fullPath: '/platform'
+      preLoaderRoute: typeof PlatformRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/platform/reglemente': {
-      id: '/platform/reglemente'
-      path: '/reglemente'
-      fullPath: '/platform/reglemente'
-      preLoaderRoute: typeof PlatformReglementeRouteImport
-      parentRoute: typeof PlatformRoute
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/platform/regionen': {
-      id: '/platform/regionen'
-      path: '/regionen'
-      fullPath: '/platform/regionen'
-      preLoaderRoute: typeof PlatformRegionenRouteImport
-      parentRoute: typeof PlatformRoute
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/platform/organisationen': {
-      id: '/platform/organisationen'
-      path: '/organisationen'
-      fullPath: '/platform/organisationen'
-      preLoaderRoute: typeof PlatformOrganisationenRouteImport
-      parentRoute: typeof PlatformRoute
-    }
-    '/platform/benutzer': {
-      id: '/platform/benutzer'
-      path: '/benutzer'
-      fullPath: '/platform/benutzer'
-      preLoaderRoute: typeof PlatformBenutzerRouteImport
-      parentRoute: typeof PlatformRoute
-    }
-    '/_authenticated/wissen': {
-      id: '/_authenticated/wissen'
-      path: '/wissen'
-      fullPath: '/wissen'
-      preLoaderRoute: typeof AuthenticatedWissenRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/team': {
-      id: '/_authenticated/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof AuthenticatedTeamRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/projekte': {
-      id: '/_authenticated/projekte'
-      path: '/projekte'
-      fullPath: '/projekte'
-      preLoaderRoute: typeof AuthenticatedProjekteRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/einstellungen': {
-      id: '/_authenticated/einstellungen'
-      path: '/einstellungen'
-      fullPath: '/einstellungen'
-      preLoaderRoute: typeof AuthenticatedEinstellungenRouteImport
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dokumentation': {
@@ -452,39 +396,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDokumentationRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/einstellungen': {
+      id: '/_authenticated/einstellungen'
+      path: '/einstellungen'
+      fullPath: '/einstellungen'
+      preLoaderRoute: typeof AuthenticatedEinstellungenRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/feedback/': {
-      id: '/_authenticated/feedback/'
-      path: '/feedback'
-      fullPath: '/feedback/'
-      preLoaderRoute: typeof AuthenticatedFeedbackIndexRouteImport
+    '/_authenticated/projekte': {
+      id: '/_authenticated/projekte'
+      path: '/projekte'
+      fullPath: '/projekte'
+      preLoaderRoute: typeof AuthenticatedProjekteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/team': {
+      id: '/_authenticated/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof AuthenticatedTeamRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/wissen': {
+      id: '/_authenticated/wissen'
+      path: '/wissen'
+      fullPath: '/wissen'
+      preLoaderRoute: typeof AuthenticatedWissenRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/platform/': {
+      id: '/platform/'
+      path: '/'
+      fullPath: '/platform/'
+      preLoaderRoute: typeof PlatformIndexRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/platform/benutzer': {
+      id: '/platform/benutzer'
+      path: '/benutzer'
+      fullPath: '/platform/benutzer'
+      preLoaderRoute: typeof PlatformBenutzerRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/platform/organisationen': {
+      id: '/platform/organisationen'
+      path: '/organisationen'
+      fullPath: '/platform/organisationen'
+      preLoaderRoute: typeof PlatformOrganisationenRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/platform/regionen': {
+      id: '/platform/regionen'
+      path: '/regionen'
+      fullPath: '/platform/regionen'
+      preLoaderRoute: typeof PlatformRegionenRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/platform/reglemente': {
+      id: '/platform/reglemente'
+      path: '/reglemente'
+      fullPath: '/platform/reglemente'
+      preLoaderRoute: typeof PlatformReglementeRouteImport
+      parentRoute: typeof PlatformRoute
     }
     '/_authenticated/analysen/': {
       id: '/_authenticated/analysen/'
       path: '/analysen'
       fullPath: '/analysen/'
       preLoaderRoute: typeof AuthenticatedAnalysenIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/feedback/$id': {
-      id: '/_authenticated/feedback/$id'
-      path: '/feedback/$id'
-      fullPath: '/feedback/$id'
-      preLoaderRoute: typeof AuthenticatedFeedbackIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/analysen/karte': {
-      id: '/_authenticated/analysen/karte'
-      path: '/analysen/karte'
-      fullPath: '/analysen/karte'
-      preLoaderRoute: typeof AuthenticatedAnalysenKarteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/analysen/$id': {
@@ -494,12 +473,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAnalysenIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/public/hooks/lu-fill-tick': {
-      id: '/api/public/hooks/lu-fill-tick'
-      path: '/api/public/hooks/lu-fill-tick'
-      fullPath: '/api/public/hooks/lu-fill-tick'
-      preLoaderRoute: typeof ApiPublicHooksLuFillTickRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/analysen/karte': {
+      id: '/_authenticated/analysen/karte'
+      path: '/analysen/karte'
+      fullPath: '/analysen/karte'
+      preLoaderRoute: typeof AuthenticatedAnalysenKarteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/feedback/': {
+      id: '/_authenticated/feedback/'
+      path: '/feedback'
+      fullPath: '/feedback/'
+      preLoaderRoute: typeof AuthenticatedFeedbackIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/feedback/$id': {
+      id: '/_authenticated/feedback/$id'
+      path: '/feedback/$id'
+      fullPath: '/feedback/$id'
+      preLoaderRoute: typeof AuthenticatedFeedbackIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/analysen/$id/bericht': {
+      id: '/_authenticated/analysen/$id/bericht'
+      path: '/bericht'
+      fullPath: '/analysen/$id/bericht'
+      preLoaderRoute: typeof AuthenticatedAnalysenIdBerichtRouteImport
+      parentRoute: typeof AuthenticatedAnalysenIdRoute
     }
     '/api/public/hooks/bzr-check': {
       id: '/api/public/hooks/bzr-check'
@@ -508,12 +508,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksBzrCheckRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/analysen/$id/bericht': {
-      id: '/_authenticated/analysen/$id/bericht'
-      path: '/bericht'
-      fullPath: '/analysen/$id/bericht'
-      preLoaderRoute: typeof AuthenticatedAnalysenIdBerichtRouteImport
-      parentRoute: typeof AuthenticatedAnalysenIdRoute
+    '/api/public/hooks/lu-fill-tick': {
+      id: '/api/public/hooks/lu-fill-tick'
+      path: '/api/public/hooks/lu-fill-tick'
+      fullPath: '/api/public/hooks/lu-fill-tick'
+      preLoaderRoute: typeof ApiPublicHooksLuFillTickRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
